@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Road Unified Command Center: Executive Status</title>
+<meta name="claude:search" content="An interactive executive web presentation of the Smart Road Unified Command Center project executive status for 10 December 2026. The viewer steps through slides along a road-style chapter bar to see overall status, phase progress, an interactive master schedule, milestone slippage, activities, integrations, risks and a searchable schedule explorer. Dark green and gold slide deck in the Roads General Authority style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--f0:#0b201a;--f1:#10302714;--g9:#0e261f;--g8:#143a30;--g7:#1d4d40;--g5:#4d7f71;--g2:#dfeae6;--gold:#b99c16;--gold2:#d9bd3c;--ink:#1c2925;--mut:#66736f;--line:#e2e8e6;--paper:#fff;--done:#2e8b5f;--prog:#1f7fb6;--hold:#d9822b;--crit:#c8423b;--plan:#9aa7a3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#071712;overflow:hidden}
+body{font:16px/1.5 Cairo,system-ui,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#wrap{position:fixed;inset:0;overflow:hidden}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center;background:radial-gradient(120% 90% at 80% 0%,#1d4a3e 0%,#0f2a23 45%,#0a1d18 100%);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #0008}
+#stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff05 0 60px,transparent 60px 120px);pointer-events:none}
+header.top{position:absolute;left:24px;right:24px;top:0;height:72px;display:flex;align-items:center;gap:18px;color:#fff;z-index:5}
+header.top img{height:40px}
+header.top .proj{border-left:1px solid #ffffff40;padding-left:18px;line-height:1.2}
+header.top .proj b{display:block;font-size:16px;font-weight:700}
+header.top .proj span{font-size:13px;color:#cfe0da}
+.ctl{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ctl .chip{background:#ffffff14;border:1px solid #ffffff26;border-radius:999px;padding:4px 14px;font-size:13px;color:#e8f0ed}
+.ctl .cnt{font-weight:800;font-size:18px;color:var(--gold2);min-width:76px;text-align:center}
+.ctl .cnt small{color:#9fb7af;font-weight:600;font-size:13px}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff10;color:#fff;display:grid;place-items:center;transition:.2s}
+.ib:hover{background:var(--gold);border-color:var(--gold)}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="wrap"><div id="stage">
+<header class="top">
+  <img src="assets/rga.png" alt="Roads General Authority">
+  <div class="proj"><b>Smart Road Unified Command Center</b><span>RGA × Penta-ksa · Executive Status 10 Dec 2026</span></div>
+  <div class="ctl">
+    <span class="chip" id="chName">Start</span>
+    <span class="cnt" id="cnt">01 <small>/ 15</small></span>
+    <button class="ib" id="bFull" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ib" id="bGrid" title="All slides (G)" aria-label="All slides"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
+    <button class="ib" id="bPrev" title="Previous (←)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ib" id="bNext" title="Next (→)" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</header>
+
+<style>
+#deck{position:absolute;left:24px;right:24px;top:72px;bottom:104px;border-radius:18px;overflow:hidden;background:#fff}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s,transform .45s,visibility .45s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.back{transform:translateX(-30px)}
+.ct{background:#fff url(assets/content.jpg) top center/100% auto no-repeat;padding:122px 40px 24px}
+.ct>h2{position:absolute;left:36px;top:22px;margin:0;color:#fff;font-size:32px;font-weight:700;line-height:50px;text-shadow:0 2px 8px #0006}
+.ct>.sub{position:absolute;right:36px;top:34px;color:#fff;font-size:13px;background:#0b201a80;border-radius:999px;padding:4px 14px}
+.pg{position:absolute;right:22px;bottom:14px;background:var(--gold);color:#fff;font-weight:700;font-size:13px;min-width:32px;height:26px;border-radius:6px 6px 0 0;display:grid;place-items:center}
+.kick{color:var(--gold);font-weight:700;font-size:14px;margin:0 0 2px}
+.lead{font-size:22px;font-weight:800;line-height:1.2;margin:0 0 14px;color:var(--g8);max-width:1150px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px #0d2a220d}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.t-done{background:#e2f4ea;color:#1f7a4f}.t-prog{background:#e1effa;color:#1769a0}.t-hold{background:#fdf0e1;color:#b8661a}.t-crit{background:#fbe6e4;color:#b23a33}.t-lag{background:#fdf6d8;color:#8a7410}.t-ok{background:#e2f4ea;color:#1f7a4f}.t-ns{background:#eef1f0;color:#5f6c68}
+.link{color:var(--g7);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;font-weight:700}
+.link:hover{color:var(--gold)}
+</style>
+<main id="deck">
+
+<!-- 1 COVER -->
+<style>
+.cover{background:#0e261f url(assets/cover.jpg) center/cover}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b201aee 0%,#0b201ab0 42%,#0b201a00 70%)}
+.cover .in{position:absolute;left:70px;top:70px;bottom:60px;width:760px;color:#fff;display:flex;flex-direction:column}
+.cover .tg{height:44px;width:auto;align-self:flex-start;margin-bottom:auto}
+.cover h1{font-size:64px;line-height:1.05;margin:0;font-weight:900}
+.cover h1 em{font-style:normal;color:var(--gold2)}
+.cover .ws{font-size:34px;font-weight:500;margin:18px 0 4px}
+.cover .dt{font-size:20px;color:#d3e2dd}
+.cover .meta{display:flex;gap:34px;margin-top:40px;padding-top:22px;border-top:1px solid #ffffff30}
+.cover .meta div{font-size:14px;color:#b9cdc6}.cover .meta b{display:block;font-size:30px;color:#fff;font-weight:800;line-height:1.1}
+.cover .start{margin-top:34px;align-self:flex-start;background:var(--gold);color:#fff;border:0;border-radius:999px;padding:10px 26px;font-weight:700;font-size:16px}
+.cover .soc{position:absolute;right:40px;bottom:22px;color:#e9f1ee;font-size:13px;z-index:1}
+</style>
+<section class="slide cover" data-ch="Start">
+  <div class="in">
+    <img class="tg" src="assets/tagline.png" alt="Tariquna wahed">
+    <h1>Smart Road Unified<br><em>Command Center</em></h1>
+    <div class="ws">Executive Status Report</div>
+    <div class="dt">Status date 10 December 2026 · Schedule V16.0</div>
+    <div class="meta">
+      <div><b>23%</b>actual progress</div>
+      <div><b>24%</b>planned progress</div>
+      <div><b>29 Dec</b>Phase 1 go-live</div>
+      <div><b>12</b>system integrations</div>
+    </div>
+    <button class="start" data-go="1">Start the tour →</button>
+  </div>
+  <div class="soc">RGAsaudi | www.rga.gov.sa</div>
+</section>
+
+<!-- 2 AGENDA -->
+<style>
+.ag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:8px}
+.ag button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;min-height:205px;display:flex;flex-direction:column;transition:.2s;box-shadow:0 2px 10px #0d2a220d}
+.ag button:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 26px #0d2a2222}
+.ag .n{font-size:40px;font-weight:900;color:var(--gold);line-height:1}
+.ag .h{font-size:20px;font-weight:800;color:var(--g8);margin-top:10px;line-height:1.2}
+.ag .d{font-size:14px;color:var(--mut);margin-top:6px}
+</style>
+<section class="slide ct" data-ch="Start">
+  <h2>Table of Contents</h2>
+  <p class="kick">What this report covers</p>
+  <p class="lead">Eight stops along the road, from the overall health of the programme to every line of the master schedule. Select any stop to jump to it.</p>
+  <div class="ag" id="agenda"></div>
+  <div class="pg">2</div>
+</section>
+
+<!-- 3 OVERALL STATUS -->
+<style>
+.ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kpi{padding:16px 20px}
+.kpi .l{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.02em}
+.kpi .v{font-size:42px;font-weight:900;line-height:1.1;color:var(--g8)}
+.kpi .v small{font-size:16px;font-weight:600;color:var(--mut)}
+.kpi .s{font-size:13px;font-weight:700;color:var(--g5)}
+.kpi.warn{background:#fdf6d8;border-color:#efe0a0}.kpi.warn .v{color:#8a7410}
+.bar{height:8px;border-radius:9px;background:#edf1f0;overflow:hidden;margin:8px 0 6px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--g5);width:0;transition:width 1.2s}
+.wsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.wsc{padding:16px 20px;display:grid;grid-template-columns:48px 1fr;gap:4px 14px;text-align:left;transition:.2s;font:inherit;color:inherit}
+.wsc:hover{border-color:var(--gold);box-shadow:0 8px 22px #0d2a221f}
+.wsc .ic{grid-row:span 2;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--g2);color:var(--g7)}
+.wsc .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+.wsc h4{margin:0;font-size:18px;color:var(--g8);display:flex;align-items:center;gap:10px}
+.wsc h4 .tag{margin-left:auto}
+.wsc p{margin:0;font-size:14px;color:var(--mut)}
+.wsc .go{grid-column:2;font-size:13px;color:var(--g7);font-weight:700;margin-top:4px}
+.hs{position:absolute;right:40px;top:126px;font-size:14px;font-weight:700;border:1px solid #bfe3cf;background:#effaf3;color:#1f7a4f;border-radius:999px;padding:4px 16px}
+</style>
+<section class="slide ct" data-ch="Status">
+  <h2>Project Overall Status Summary</h2>
+  <p class="kick">Overall status</p>
+  <p class="lead">Progress is one point behind plan (23% vs 24%), and the forecast now puts Phase 1 go-live on 29 Dec 2026.</p>
+  <span class="hs">OVERALL STATUS: Healthy (as reported)</span>
+  <div class="ov">
+    <div class="card kpi"><div class="l">ELAPSED TIMELINE</div><div class="v">3.3 <small>/ 14 months</small></div><div class="bar"><i data-w="23.6"></i></div><div class="s">Started 01 Sep 2026</div></div>
+    <div class="card kpi"><div class="l">PLANNED VS ACTUAL</div><div class="v">23% <small>vs planned 24%</small></div><div class="bar"><i data-w="24" style="background:var(--plan)"></i></div><div class="bar" style="margin-top:0"><i data-w="23"></i></div><div class="s" style="color:#b8661a">Variance −1.0% (was −0.7% last week)</div></div>
+    <div class="card kpi"><div class="l">SCHEDULED WORK</div><div class="v">5,762 <small>total hours</small></div><div class="s">Full life-cycle SOW · 278 schedule lines</div></div>
+  </div>
+  <div class="wsg" id="wsc"></div>
+  <div class="pg">3</div>
+</section>
+
+<!-- 4 PHASE PROGRESS -->
+<style>
+.pp{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;margin-top:4px}
+.donut{padding:18px;display:flex;flex-direction:column;align-items:center}
+.donut svg{width:230px;height:230px}
+.donut .lg{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;font-size:14px;width:100%;margin-top:10px}
+.donut .lg i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-top:5px}
+.rows{padding:14px 20px}
+.rows .hd,.prow{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,2fr) 64px 64px;gap:14px;align-items:center}
+.rows .hd{font-size:12px;font-weight:800;color:var(--mut);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.prow{padding:3px 0;border-bottom:1px dashed var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%;font:inherit;color:inherit}
+.prow:hover{background:#f6faf8}
+.prow .nm{font-size:14px;font-weight:700;color:var(--g8);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .nm small{margin-left:8px;font-weight:500;color:var(--mut);font-size:12px}
+.prow .pb{position:relative;height:22px}
+.prow .pb .p{position:absolute;left:0;top:2px;height:7px;border-radius:5px;background:#cfd8d5;transition:width 1s}
+.prow .pb .a{position:absolute;left:0;top:12px;height:9px;border-radius:5px;background:var(--g5);transition:width 1s}
+.prow .num{font-weight:800;font-size:15px;text-align:right}
+</style>
+<section class="slide ct" data-ch="Status">
+  <h2>Progress by Phase and Workstream</h2>
+  <span class="sub">Source: MS Project V16.0 · % complete vs planned %</span>
+  <p class="kick">Where the work stands</p>
+  <p class="lead" id="ppLead">Phase 1 is 75% complete with every planned task due; testing, training and go-live work remain.</p>
+  <div class="pp">
+    <div class="card donut"><svg id="dn" viewBox="0 0 200 200"></svg><div class="lg" id="dnLg"></div></div>
+    <div class="card rows"><div class="hd"><span>Phase / workstream</span><span>Planned (grey) vs actual (green)</span><span style="text-align:right">Planned</span><span style="text-align:right">Actual</span></div><div id="prows"></div></div>
+  </div>
+  <div class="pg">4</div>
+</section>
+
+<!-- 5 DIVIDER -->
+<style>
+.div{background:#0e261f url(assets/section.jpg) right center/cover}
+.div::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b201af2 0%,#0b201ac0 45%,#0b201a10 75%)}
+.div .in{position:absolute;left:80px;top:50%;transform:translateY(-50%);color:#fff;max-width:700px}
+.div .n{font-size:110px;font-weight:900;color:var(--gold2);line-height:1}
+.div h3{font-size:54px;margin:6px 0 10px;line-height:1.1;font-weight:800}
+.div p{font-size:20px;color:#cfe0da;margin:0}
+</style>
+<section class="slide div" data-ch="Schedule">
+  <div class="in"><div class="n">02</div><h3>Schedule &amp; Milestones</h3><p>The executive master schedule, slippage against the baseline, and the critical path to the Phase 1 go-live.</p></div>
+</section>
+
+<!-- 6 EXEC GANTT -->
+<style>
+.gt{padding:12px 18px 10px;position:relative}
+.gtop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.gtop .seg{display:flex;background:#eef2f1;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;color:var(--mut);min-height:34px}
+.seg button.on{background:var(--g7);color:#fff}
+.lgd{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-left:auto;flex-wrap:wrap}
+.lgd span{display:flex;align-items:center;gap:6px}.lgd i{width:18px;height:9px;border-radius:4px;display:inline-block}
+.gh,.gr{display:grid;grid-template-columns:300px minmax(0,1fr) 130px;align-items:center}
+.gh{font-size:12px;font-weight:800;color:var(--mut);border-bottom:1px solid var(--line);height:26px}
+.gh .mo{position:relative;height:26px}
+.gh .mo span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.gr{height:23px;border-bottom:1px dashed #edf1f0;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit;padding:0}
+.gr:hover{background:#f6faf8}
+.gr .nm{font-size:13.5px;font-weight:700;color:var(--g8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
+.gr .nm.ms{color:#b8661a}
+.gr .tr{position:relative;height:23px}
+.gr .b{position:absolute;top:4px;height:13px;border-radius:5px;overflow:hidden;background:#c9d3d0}
+.gr .b i{position:absolute;left:0;top:0;bottom:0;background:var(--g5)}
+.gr .bl{position:absolute;top:18px;height:4px;border-radius:3px;background:#b99c1699}
+.gr .dm{position:absolute;top:5px;width:13px;height:13px;transform:translateX(-50%) rotate(45deg);background:var(--hold)}
+.gr .dmb{position:absolute;top:6px;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);border:2px solid var(--gold);background:#fff}
+.gr .dt{font-size:12px;color:var(--mut);text-align:right}
+.today{position:absolute;top:0;bottom:0;width:2px;background:var(--crit);pointer-events:none}
+.today span{position:absolute;top:-2px;left:4px;font-size:11px;font-weight:800;color:var(--crit);white-space:nowrap}
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:10px}
+.gate{padding:7px 16px}
+.gate .l{font-size:12px;color:var(--mut);font-weight:700}
+.gate .v{font-size:20px;font-weight:800;color:var(--g8);line-height:1.2}
+.gate .s{font-size:12px;font-weight:700}
+.gr.hide-bl .bl,.gr.hide-bl .dmb{display:none}
+</style>
+<section class="slide ct" data-ch="Schedule">
+  <h2>Project Executive Master Schedule</h2>
+  <span class="sub">Select any row for its tasks</span>
+  <div class="gates" id="gates"></div>
+  <div class="card gt">
+    <div class="gtop">
+      <div class="seg" id="glSeg"><button class="on" data-bl="1">Forecast + baseline</button><button data-bl="0">Forecast only</button></div>
+      <div class="lgd"><span><i style="background:var(--g5)"></i>% complete</span><span><i style="background:#c9d3d0"></i>remaining</span><span><i style="background:#b99c1699;height:4px"></i>baseline</span><span><i style="background:var(--hold);width:10px;height:10px;transform:rotate(45deg)"></i>milestone</span><span><i style="background:var(--crit);width:2px;height:14px"></i>status date 10 Dec</span></div>
+    </div>
+    <div id="eg"></div>
+  </div>
+  <div class="pg">6</div>
+</section>
+
+<!-- 7 MILESTONES -->
+<style>
+.ms{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+.mch{padding:14px 20px}
+.mr{display:grid;grid-template-columns:290px minmax(0,1fr) 64px;align-items:center;height:28px;border-bottom:1px dashed #edf1f0;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit;padding:0}
+.mr:hover,.mr.sel{background:#f6faf8}
+.mr .nm{font-size:13.5px;font-weight:700;color:var(--g8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr .nm small{color:var(--mut);font-weight:600}
+.mr .tr{position:relative;height:28px}
+.mr .ln{position:absolute;top:13px;height:3px;background:linear-gradient(90deg,var(--gold),var(--hold))}
+.mr .o{position:absolute;top:8px;width:13px;height:13px;border-radius:50%;transform:translateX(-50%);border:3px solid var(--gold);background:#fff}
+.mr .f{position:absolute;top:7px;width:15px;height:15px;transform:translateX(-50%) rotate(45deg);background:var(--hold)}
+.mr .f.ok{background:var(--done)}
+.mr .d{font-weight:800;font-size:14px;text-align:right;color:var(--hold)}
+.mr .d.z{color:var(--done)}
+.mdet{padding:20px}
+.mdet .big{font-size:60px;font-weight:900;color:var(--hold);line-height:1}
+.mdet h4{margin:4px 0 12px;font-size:20px;color:var(--g8);line-height:1.25}
+.mdet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:0}
+.mdet dt{color:var(--mut)}.mdet dd{margin:0;font-weight:700}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdf6d8;border:1px solid #efe0a0;font-size:13.5px;color:#5e500c}
+</style>
+<section class="slide ct" data-ch="Schedule">
+  <h2>Milestones: Baseline vs Forecast</h2>
+  <span class="sub">Gold ring = baseline · diamond = V16 forecast</span>
+  <p class="lead" style="margin-bottom:10px">Every remaining go-live has moved about 7–8 weeks right of baseline; project closure now forecasts 22 Dec 2027.</p>
+  <div class="ms">
+    <div class="card mch"><div class="gh" style="grid-template-columns:290px minmax(0,1fr) 64px"><span>Milestone</span><div class="mo" id="msAxis"></div><span style="text-align:right">Slip</span></div><div id="mrows"></div></div>
+    <div class="card mdet" id="mdet"></div>
+  </div>
+  <div class="pg">7</div>
+</section>
+
+<!-- 8 CRITICAL PATH -->
+<style>
+.cp{padding:14px 18px}
+.cpg{display:grid;grid-template-columns:330px minmax(0,1fr) 74px;align-items:center}
+.cpg.hd{font-size:12px;font-weight:800;color:var(--mut);border-bottom:1px solid var(--line);height:30px}
+.cpd{position:relative;height:30px}
+.cpd span{position:absolute;top:0;font-size:11px;text-align:center;transform:translateX(-50%);line-height:1.15}
+.cpd span b{display:block;font-size:13px;color:var(--ink)}
+.cpd span.we{color:#b5bfbc}
+.cpr{height:26px;border-bottom:1px dashed #edf1f0;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit;padding:0}
+.cpr:hover{background:#f6faf8}
+.cpr .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.cpr .nm b{color:var(--mut);font-weight:700;margin-right:6px}
+.cpr .tr{position:relative;height:26px}
+.cpr .b{position:absolute;top:7px;height:13px;border-radius:4px;background:var(--prog)}
+.cpr .b.c{background:var(--crit)}
+.cpr .b.late{background:repeating-linear-gradient(135deg,var(--hold) 0 6px,#f0b26f 6px 12px)}
+.cpr .mk{position:absolute;top:6px;width:13px;height:13px;transform:translateX(-50%) rotate(45deg);background:var(--crit)}
+.cpr .st{font-size:12px;text-align:right}
+.cpf{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+</style>
+<section class="slide ct" data-ch="Schedule">
+  <h2>Critical Path to Phase 1 Go-Live</h2>
+  <span class="sub">Open tasks starting before 7 Jan 2027 · MS Project V16.0</span>
+  <p class="lead" style="margin-bottom:8px">Nineteen days, one chain: security prep, SIT, UAT, training and go-live must each land on time to hold 29 December.</p>
+  <div class="card cp">
+    <div class="cpf"><div class="seg" id="cpSeg"><button class="on" data-f="all">All open tasks</button><button data-f="crit">Critical only</button><button data-f="late">Overdue / behind</button></div>
+    <div class="lgd"><span><i style="background:var(--crit)"></i>critical (zero float)</span><span><i style="background:var(--prog)"></i>other open work</span><span><i style="background:var(--hold)"></i>overdue or not started on time</span></div></div>
+    <div class="cpg hd"><span>Task</span><div class="cpd" id="cpAxis"></div><span style="text-align:right">Finish</span></div>
+    <div id="cprows" style="position:relative;max-height:402px;overflow:auto"></div>
+  </div>
+  <div class="pg">8</div>
+</section>
+
+<!-- 9 LAST WEEK -->
+<style>
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:6px}
+.act{padding:18px 20px 16px;border-top:4px solid var(--g7);display:flex;flex-direction:column;min-height:350px}
+.act .n{font-size:13px;font-weight:800;color:var(--done)}
+.act h4{font-size:20px;margin:6px 0 8px;line-height:1.2;color:var(--g8)}
+.act p{font-size:15px;color:var(--mut);margin:0}
+.act .ft{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.act .tk{display:flex;align-items:center;gap:8px;font-size:13px}
+.act .tk .mini{flex:1;height:6px;border-radius:4px;background:#edf1f0;overflow:hidden}
+.act .tk .mini i{display:block;height:100%;background:var(--g5)}
+.callout{margin-top:16px;padding:14px 18px;border-radius:14px;background:#effaf3;border:1px solid #bfe3cf;font-size:15px;color:#24563f;display:flex;gap:12px;align-items:flex-start}
+.callout.amber{background:#fdf6d8;border-color:#efe0a0;color:#5e500c}
+.callout b{white-space:nowrap}
+</style>
+<section class="slide ct" data-ch="Activities">
+  <h2>Key Activities of Last Week</h2>
+  <span class="sub">Task links open the live schedule line</span>
+  <p class="lead" style="margin-bottom:8px">Design drafts, base deployment and the unified data model closed; data migration and integrations now need the push.</p>
+  <div class="acts" id="lastw"></div>
+  <div class="callout"><b>Linkage note</b><span>Technical draft deliverables were completed as planned. Data migration and systems integrations need immediate action to close.</span></div>
+  <div class="pg">9</div>
+</section>
+
+<!-- 10 NEXT WEEK -->
+<section class="slide ct" data-ch="Activities">
+  <h2>Key Activities of Next Week</h2>
+  <span class="sub">Critical path focus</span>
+  <p class="lead" style="margin-bottom:8px">Next week is about closing UI/UX, migrating RGA data, finishing integrations and agreeing the invoicing plan.</p>
+  <div class="acts" id="nextw"></div>
+  <div class="callout amber"><b>Schedule note</b><span>Variance moved from −0.7% last week to −1.0% this week. The Phase 1 release is expected to slip while full integration readiness is pending; the team aims to bring variance back to 0%.</span></div>
+  <div class="pg">10</div>
+</section>
+
+<!-- 11 INTEGRATIONS -->
+<style>
+.ig{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px}
+.igs{padding:18px;display:flex;flex-direction:column;gap:12px}
+.igs svg{width:200px;height:200px;align-self:center}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl button{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:700;min-height:40px;color:var(--ink)}
+.fl button.on{border-color:var(--g7);background:#f0f6f4}
+.fl button i{width:12px;height:12px;border-radius:3px}
+.fl button b{margin-left:auto}
+.it{padding:0 14px 6px;overflow:auto;max-height:530px}
+.it table{width:100%;border-collapse:collapse;font-size:13px}
+.it th{text-align:left;font-size:12px;color:var(--mut);padding:8px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+.it td{padding:7px 8px;border-bottom:1px dashed #edf1f0;vertical-align:top}
+.it td:first-child{font-weight:800;color:var(--gold)}
+.it .sys{font-weight:700;color:var(--g8);font-size:14px}
+.it .sc{color:var(--mut);font-size:12.5px;line-height:1.35}
+.it tr.dim{display:none}
+</style>
+<section class="slide ct" data-ch="Integrations">
+  <h2>Project Integration Status</h2>
+  <span class="sub">Status report + MS Project V16.0</span>
+  <p class="lead" style="margin-bottom:10px">Six of twelve integrations are done. All four on hold are built in the schedule but waiting on external data-feed or licence confirmations.</p>
+  <div class="ig">
+    <div class="card igs"><svg id="igd" viewBox="0 0 200 200"></svg><div class="fl" id="igf"></div></div>
+    <div class="card it"><table><thead><tr><th>#</th><th>Subsystem / partner</th><th>Operational scope</th><th>Schedule evidence (V16)</th><th>Status</th></tr></thead><tbody id="igt"></tbody></table></div>
+  </div>
+  <div class="pg">11</div>
+</section>
+
+<!-- 12 RISKS -->
+<style>
+.rk{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px}
+.mx{padding:18px}
+.mx h5{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.mxg{display:grid;grid-template-columns:70px repeat(2,minmax(0,1fr));gap:6px}
+.mxg>div{border-radius:10px;min-height:74px;display:flex;flex-wrap:wrap;gap:6px;align-content:center;justify-content:center;padding:6px}
+.mxg .lb{background:none;font-size:12px;font-weight:700;color:var(--mut);min-height:0}
+.mxg button{border:0;border-radius:999px;color:#fff;font-weight:800;font-size:12px;padding:5px 10px;min-height:32px}
+.rl{padding:6px 16px}
+.ri{border-bottom:1px solid var(--line)}
+.ri>button{width:100%;display:grid;grid-template-columns:90px minmax(0,1fr) 90px 100px 100px;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:12px 4px;font:inherit;color:inherit}
+.ri>button:hover{background:#f6faf8}
+.ri .id{font-weight:800;color:var(--g8)}
+.ri .id small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.ri .ds{font-size:14px;font-weight:600}
+.ri .mt{display:none;padding:0 4px 14px 106px;font-size:14px;color:var(--mut)}
+.ri.open .mt{display:block}
+.ri.open>button,.ri.hl>button{background:#f6faf8}
+.ri .mt b{color:var(--ink)}
+</style>
+<section class="slide ct" data-ch="Risks">
+  <h2>Project Risks and Issues</h2>
+  <span class="sub">Select an issue for its mitigation plan</span>
+  <p class="lead" style="margin-bottom:10px">Four of five issues remain open; data migration is the one high-severity item still in progress, due 17 Dec.</p>
+  <div class="rk">
+    <div class="card mx"><h5>Severity × status</h5><div class="mxg" id="mxg"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;text-align:center" id="rkS"></div></div>
+    <div class="card rl" id="rl"></div>
+  </div>
+  <div class="pg">12</div>
+</section>
+
+<!-- 13 DIVIDER -->
+<section class="slide div" data-ch="Explorer">
+  <div class="in"><div class="n">03</div><h3>Appendix: Schedule Explorer</h3><p>All 278 lines of the RGA Consolidated Master Schedule V16.0: search, filter and drill into any task.</p></div>
+</section>
+
+<!-- 14 EXPLORER -->
+<style>
+.ex{display:flex;flex-direction:column;height:100%}
+.exb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.exb input{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;width:300px;min-height:42px}
+.exb select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;background:#fff}
+.exs{display:flex;gap:16px;margin-left:auto;font-size:13px;color:var(--mut)}
+.exs b{color:var(--g8);font-size:18px}
+.et{flex:1;overflow:auto;border:1px solid var(--line);border-radius:14px}
+.et table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.et th{position:sticky;top:0;background:var(--g8);color:#fff;text-align:left;padding:7px 8px;font-size:12px;z-index:1}
+.et td{padding:4px 8px;border-bottom:1px solid #eef2f1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.et tr.s td{font-weight:800;background:#f5f8f7}
+.et tr:hover td{background:#eef6f2}
+.et tr{cursor:pointer}
+.et .tw{border:0;background:none;width:18px;padding:0;color:var(--g7);font-weight:900}
+.et .gb{position:relative;height:14px}
+.et .gb i{position:absolute;top:2px;height:10px;border-radius:3px;background:#9fb9b1}
+.et .gb i.c{background:var(--crit)}.et .gb i.d{background:var(--done)}.et .gb i.p{background:var(--prog)}
+.et .gb u{position:absolute;top:0;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:var(--hold);margin-top:2px}
+.et .gb s{position:absolute;top:0;bottom:0;width:1px;background:var(--crit)}
+.vp{color:var(--hold);font-weight:800}.vz{color:var(--done)}
+</style>
+<section class="slide ct" data-ch="Explorer">
+  <h2>Detailed Master Schedule Explorer</h2>
+  <span class="sub">RGA_Consolidated_Master_Schedule V16.0</span>
+  <div class="ex">
+    <div class="exb">
+      <input id="q" type="search" placeholder="Search tasks, e.g. UAT, TomTom, migration" aria-label="Search tasks">
+      <div class="seg" id="exSeg"><button class="on" data-f="all">All</button><button data-f="crit">Critical</button><button data-f="ms">Milestones</button><button data-f="late">Behind baseline</button><button data-f="open">Open</button></div>
+      <select id="ph" aria-label="Phase"><option value="">All phases</option></select>
+      <div class="exs" id="exs"></div>
+    </div>
+    <div class="et"><table><colgroup><col style="width:50px"><col style="width:430px"><col style="width:70px"><col style="width:96px"><col style="width:96px"><col style="width:96px"><col style="width:70px"><col style="width:54px"><col></colgroup>
+      <thead><tr><th>ID</th><th>Task name</th><th>Dur.</th><th>Start</th><th>Finish</th><th>BL finish</th><th>Var.</th><th>%</th><th id="exAx">Sep 2026 → Dec 2027</th></tr></thead><tbody id="eb"></tbody></table></div>
+  </div>
+  <div class="pg">14</div>
+</section>
+
+<!-- 15 THANKS -->
+<section class="slide cover" data-ch="Close">
+  <div class="in" style="justify-content:center">
+    <img class="tg" src="assets/tagline.png" alt="Tariquna wahed" style="margin-bottom:30px">
+    <h1 style="font-size:84px">Thank you</h1>
+    <div class="ws" style="font-size:24px;color:#d3e2dd">Smart Road Unified Command Center · Executive Status 10 Dec 2026</div>
+    <div class="meta" style="margin-top:30px"><div><b>29 Dec 2026</b>Phase 1 go-live</div><div><b>26 May 2027</b>Phase 1 enhanced</div><div><b>12 Oct 2027</b>Phase 2 go-live</div></div>
+    <button class="start" data-go="0" style="margin-top:30px">↺ Back to start</button>
+  </div>
+  <div class="soc">RGAsaudi | www.rga.gov.sa</div>
+</section>
+
+<!-- DRAWER -->
+<style>
+#dr{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;box-shadow:-20px 0 50px #0d2a2230;transform:translateX(105%);transition:transform .35s;z-index:20;display:flex;flex-direction:column}
+#dr.on{transform:none}
+#dr .dh{background:var(--g8);color:#fff;padding:18px 22px 16px;position:relative}
+#dr .dh small{color:var(--gold2);font-weight:800}
+#dr .dh h4{margin:2px 40px 0 0;font-size:20px;line-height:1.25}
+#dr .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff40;background:none;color:#fff;font-size:20px}
+#dr .db{padding:16px 22px;overflow:auto;flex:1}
+#dr dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;margin:0 0 14px}
+#dr dt{color:var(--mut)}#dr dd{margin:0;font-weight:700}
+#dr h5{margin:14px 0 6px;font-size:13px;color:var(--mut)}
+#dr .ch{display:grid;grid-template-columns:44px 1fr 96px;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line);align-items:center;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font-family:inherit;color:inherit}
+#dr .ch:hover{background:#f6faf8}
+#dr .ch b{color:var(--mut)}
+#scrim{position:absolute;inset:0;background:#0b201a40;opacity:0;visibility:hidden;transition:.3s;z-index:19}
+#scrim.on{opacity:1;visibility:visible}
+</style>
+<div id="scrim"></div>
+<aside id="dr" aria-live="polite"><div class="dh"><small id="drK"></small><h4 id="drT"></h4><button class="x" id="drX" aria-label="Close">×</button></div><div class="db" id="drB"></div></aside>
+</main>
+
+<!-- ROAD NAV -->
+<style>
+#road{position:absolute;left:0;right:0;bottom:0;height:104px;z-index:4}
+#road .asph{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#20302b,#141f1c);border-top:3px solid #d9bd3c55}
+#road .dash{position:absolute;left:24px;right:24px;bottom:21px;height:4px;background:repeating-linear-gradient(90deg,#e8ece9aa 0 34px,transparent 34px 64px)}
+#road .prog{position:absolute;left:70px;bottom:21px;height:4px;background:var(--gold2);border-radius:3px;transition:width .6s;width:0;box-shadow:0 0 10px var(--gold2)}
+#road .car{position:absolute;bottom:6px;width:104px;height:35px;overflow:visible;transform:translateX(-50%);transition:left .6s cubic-bezier(.5,0,.3,1)}
+.stops{position:absolute;left:70px;right:70px;top:6px;height:52px}
+.stop{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#a9c0b8;font-size:12px;font-weight:700;padding:0;min-width:60px}
+.stop .n{background:#ffffff14;border:1px solid #ffffff30;border-radius:6px;padding:0 7px;font-size:11px;color:#dfe9e5}
+.stop .pole{width:1px;height:10px;background:#ffffff40}
+.stop.on{color:var(--gold2)}.stop.on .n{background:var(--gold);border-color:var(--gold);color:#fff}
+.stop.past .n{border-color:var(--gold2);color:var(--gold2)}
+.stop:hover{color:#fff}
+</style>
+<nav id="road" aria-label="Chapters">
+  <div class="stops" id="stops"></div>
+  <div class="asph"></div><div class="dash"></div><div class="prog" id="rp"></div>
+  <svg class="car" id="car" viewBox="0 0 120 40" aria-hidden="true"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc66"/><stop offset=".5" stop-color="#d9bd3c"/><stop offset="1" stop-color="#8f770c"/></linearGradient><linearGradient id="cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1714"/><stop offset="1" stop-color="#35574e"/></linearGradient></defs><path d="M-34 22 H-6 M-46 27 H-8 M-28 32 H-4" stroke="#d9bd3c" stroke-width="1.4" opacity=".45" stroke-linecap="round"/><ellipse cx="60" cy="36" rx="56" ry="3" fill="#000" opacity=".5"/><path d="M3 32 L3 24 L14 20 L36 17 L50 12 Q58 10 66 11.5 L80 17 L104 21 L118 26 L117 30 L110 32 Z" fill="url(#cb)"/><path d="M52 13 Q58 11.2 65 12.4 L77 17.4 L46 18 Z" fill="url(#cg)"/><path d="M2 16 L14 16 L15 18 L8 19 Z" fill="#0b1714"/><path d="M9 18 L10 21" stroke="#0b1714" stroke-width="2"/><path d="M38 22 L58 22 L54 25 L40 25 Z" fill="#0b1714" opacity=".55"/><path d="M14 27 L110 27" stroke="#7a650a" stroke-width=".8"/><path d="M106 22 L116 25.2 L115 26.6 L104 23.6 Z" fill="#fff8d0"/><path d="M3 25 L6 25 L6 28 L3 28 Z" fill="#e0482f"/><path d="M104 31 L118 30" stroke="#0b1714" stroke-width="1.5"/><circle cx="25" cy="31" r="6.5" fill="#0b1714" stroke="#d9bd3c" stroke-width="1.8"/><circle cx="25" cy="31" r="2.6" fill="none" stroke="#d9bd3c" stroke-width="1"/><circle cx="93" cy="31" r="6.5" fill="#0b1714" stroke="#d9bd3c" stroke-width="1.8"/><circle cx="93" cy="31" r="2.6" fill="none" stroke="#d9bd3c" stroke-width="1"/></svg>
+</nav>
+
+<!-- OVERVIEW GRID -->
+<style>
+#ovl{position:absolute;inset:72px 24px 104px;background:#0b201af5;border-radius:18px;z-index:30;padding:26px;display:none;overflow:auto}
+#ovl.on{display:block}
+#ovl .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+#ovl button{background:#ffffff0d;border:1px solid #ffffff22;border-radius:12px;color:#fff;text-align:left;padding:14px;min-height:96px}
+#ovl button:hover,#ovl button.on{border-color:var(--gold2);background:#ffffff18}
+#ovl button b{color:var(--gold2);font-size:22px;display:block}
+#ovl button small{color:#9fb7af}
+</style>
+<div id="ovl"><div class="g" id="ovg"></div></div>
+</div></div>
+
+<script src="tasks.js"></script>
+<script>
+{
+/* ---------- data ---------- */
+const T=window.TASKS||[];
+const byId={};T.forEach(r=>byId[r[0]]={id:r[0],lv:r[1],name:r[2],s:r[3],f:r[4],bs:r[5],bf:r[6],dur:r[7],pct:r[8],pl:r[9],sum:!!r[10],ms:!!r[11],cr:!!r[12],pr:r[13]});
+const L=T.map(r=>byId[r[0]]);
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const SD=D('2026-12-10');
+const days=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=s=>{if(!s)return'–';const d=D(s);return d.getDate()+' '+MO[d.getMonth()]+' '+String(d.getFullYear()).slice(2)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slip=t=>t.bf?days(t.bf,t.f):0;
+const children=id=>{const i=L.findIndex(t=>t.id===id);const lv=L[i].lv;const out=[];for(let j=i+1;j<L.length&&L[j].lv>lv;j++)if(L[j].lv===lv+1)out.push(L[j]);return out};
+const stTag=t=>t.pct===100?'<span class="tag t-done">Done</span>':t.pct>0?'<span class="tag t-prog">'+t.pct+'%</span>':(D(t.f)<SD?'<span class="tag t-hold">Overdue</span>':'<span class="tag t-ns">Not started</span>');
+
+/* ---------- deck ---------- */
+const stage=document.getElementById('stage');
+const fit=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='translate(-50%,-50%) scale('+s+')'};
+addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>setTimeout(fit,60));fit();
+const S=[...document.querySelectorAll('.slide')];
+const CH=['Start','Status','Schedule','Activities','Integrations','Risks','Explorer','Close'];
+const chFirst=CH.map(c=>S.findIndex(s=>s.dataset.ch===c));
+let cur=0;const done=new Set();
+const stops=document.getElementById('stops');
+stops.innerHTML=CH.map((c,i)=>`<button class="stop" data-i="${chFirst[i]}" style="left:${(chFirst[i]/(S.length-1))*100}%"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="pole"></span>${c}</button>`).join('');
+const titleOf=s=>(s.querySelector('h2,h3,h1')||{}).textContent||'';
+document.getElementById('ovg').innerHTML=S.map((s,i)=>`<button data-i="${i}"><b>${String(i+1).padStart(2,'0')}</b>${esc(titleOf(s).replace(/\s+/g,' '))}<br><small>${s.dataset.ch}</small></button>`).join('');
+function go(i){
+  i=Math.max(0,Math.min(S.length-1,i));
+  S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('back',k<i)});
+  cur=i;closeDr();
+  document.getElementById('cnt').innerHTML=String(i+1).padStart(2,'0')+' <small>/ '+S.length+'</small>';
+  document.getElementById('chName').textContent=S[i].dataset.ch;
+  const p=i/(S.length-1);const w=1460;
+  document.getElementById('rp').style.width=(p*w)+'px';
+  document.getElementById('car').style.left=(70+p*w)+'px';
+  document.querySelectorAll('.stop').forEach(b=>{const k=+b.dataset.i;b.classList.toggle('on',S[k].dataset.ch===S[i].dataset.ch);b.classList.toggle('past',k<i&&S[k].dataset.ch!==S[i].dataset.ch)});
+  document.querySelectorAll('#ovg button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  if(!done.has(i)){done.add(i);setTimeout(()=>S[i].querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%'),120)}
+  try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
+}
+document.getElementById('bNext').onclick=()=>go(cur+1);
+document.getElementById('bPrev').onclick=()=>go(cur-1);
+const ovl=document.getElementById('ovl');
+document.getElementById('bGrid').onclick=()=>ovl.classList.toggle('on');
+document.getElementById('bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go);return}
+  const st=e.target.closest('.stop,#ovg button');if(st){go(+st.dataset.i);ovl.classList.remove('on')}});
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+  else if(e.key==='Escape'){closeDr();ovl.classList.remove('on')}
+  else if(e.key==='g'||e.key==='G')ovl.classList.toggle('on')});
+let tx=null;stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60&&!e.target.closest('.et,.it'))go(cur+(dx<0?1:-1));tx=null});
+
+/* ---------- drawer ---------- */
+const dr=document.getElementById('dr'),scrim=document.getElementById('scrim');
+function closeDr(){dr.classList.remove('on');scrim.classList.remove('on')}
+scrim.onclick=closeDr;document.getElementById('drX').onclick=closeDr;
+function showTask(id){
+  const t=byId[id];if(!t)return;
+  const sl=slip(t);
+  document.getElementById('drK').textContent='Schedule task #'+t.id+(t.sum?' · summary':'')+(t.ms?' · milestone':'');
+  document.getElementById('drT').textContent=t.name;
+  const ch=t.sum?children(t.id):[];
+  const par=[];{const i=L.indexOf(t);let lv=t.lv;for(let j=i-1;j>=0&&lv>0;j--)if(L[j].lv<lv){par.unshift(L[j]);lv=L[j].lv}}
+  document.getElementById('drB').innerHTML=
+   `<dl><dt>Status</dt><dd>${stTag(t)} ${t.cr?'<span class="tag t-crit">Critical</span>':''}</dd>
+   <dt>Forecast</dt><dd>${fmt(t.s)} → ${fmt(t.f)}</dd><dt>Baseline</dt><dd>${fmt(t.bs)} → ${fmt(t.bf)}</dd>
+   <dt>Finish variance</dt><dd class="${sl>0?'vp':'vz'}">${sl>0?'+'+sl+' days late':sl<0?Math.abs(sl)+' days early':'On baseline'}</dd>
+   <dt>Duration</dt><dd>${t.dur} days</dd><dt>% complete</dt><dd>${t.pct}%${t.pl?' (planned '+esc(t.pl)+')':''}</dd>
+   ${t.pr?`<dt>Predecessors</dt><dd>${t.pr.split(', ').map(p=>{const n=parseInt(p);return byId[n]?`<button class="link" data-task="${n}">#${esc(p)}</button>`:esc(p)}).join(', ')}</dd>`:''}</dl>
+   ${par.length?'<h5>Path</h5><div style="font-size:13px">'+par.map(p=>`<button class="link" data-task="${p.id}">${esc(p.name)}</button>`).join(' › ')+'</div>':''}
+   ${ch.length?'<h5>'+ch.length+' sub-tasks</h5>'+ch.map(c=>`<button class="ch" data-task="${c.id}"><b>#${c.id}</b><span>${esc(c.name)}<br><small style="color:var(--mut)">${fmt(c.s)} → ${fmt(c.f)}${slip(c)>0?' · <span class=vp>+'+slip(c)+'d</span>':''}</small></span>${stTag(c)}</button>`).join(''):''}`;
+  dr.classList.add('on');scrim.classList.add('on');
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-tw]'))return;const b=e.target.closest('[data-task]');if(b){e.stopPropagation();showTask(+b.dataset.task)}},true);
+
+/* ---------- agenda ---------- */
+const AG=[['01','Overall status','KPIs, health by workstream and progress by phase',2],['02','Schedule & milestones','Executive Gantt, baseline slippage, critical path',4],['03','Key activities','Last week delivered, next week planned',8],['04','Integrations','Twelve subsystems and their readiness',10],['05','Risks & issues','Severity, status and mitigation',11],['06','Schedule explorer','All 278 schedule lines, searchable',12],['07','Phase 1 go-live','The chain to 29 December 2026',7],['08','Close','Key dates at a glance',14]];
+document.getElementById('agenda').innerHTML=AG.map(a=>`<button data-go="${a[3]}"><span class="n">${a[0]}</span><span class="h">${a[1]}</span><span class="d">${a[2]}</span></button>`).join('');
+
+/* ---------- workstreams ---------- */
+const IC={cal:'<path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/>',lay:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',srv:'<rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/>',plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/>'};
+const WS=[['cal','Schedule & Milestones','Slight lag','t-lag','Data migration is taking longer than expected because of the data model and the volume of data to migrate.','See milestone slippage →',6],
+['lay','Scope Management','On track','t-ok','High-level scope framed and baselined for Wave 1 (CONNECT) and Wave 2 (OPERATE). A 10% scope buffer covers non-CR minor enhancements.','Open project summary →','t1'],
+['srv','Infrastructure & Hosting','On track','t-ok','Architecture submitted by Penta-ksa; provisioning done by Edarat under RGA evaluation. Base deployment is done.','Open foundational tasks →','t51'],
+['plug','Third-Party Integrations','Slight lag','t-lag','12 systems in MS Project (TomTom, Google Maps, weather API, Sabil, Drakewell, Baladi…). Client accepts offline data if technical prerequisites delay integration.','See integration status →',10]];
+document.getElementById('wsc').innerHTML=WS.map(w=>`<button class="card wsc" ${String(w[6])[0]==='t'?'data-task="'+w[6].slice(1)+'"':'data-go="'+w[6]+'"'}><span class="ic"><svg viewBox="0 0 24 24">${IC[w[0]]}</svg></span><h4>${w[1]}<span class="tag ${w[3]}">${w[2]}</span></h4><p>${w[4]}</p><span class="go">${w[5]}</span></button>`).join('');
+
+/* ---------- phase progress ---------- */
+const PP=[[3,'Project initiation'],[7,'Phase 1 · Business analysis'],[24,'Phase 1 · Design (HLD/LLD)'],[36,'Phase 1 · External dependencies'],[51,'Phase 1 · Foundations & integrations'],[111,'Phase 1 · Functional dashboards'],[123,'Phase 1 · Data migration'],[126,'Phase 1 · Deployment'],[129,'Phase 1 · Testing & UAT'],[142,'Phase 1 · Training & go-live'],[152,'Phase 1 enhanced release'],[222,'Phase 2 · CAD, OCC & field force'],[272,'Support & closure']];
+document.getElementById('prows').innerHTML=PP.map(([id,lab])=>{const t=byId[id];const pl=parseFloat(t.pl)||0;return `<button class="prow" data-task="${id}"><span class="nm">${lab}<small>${fmt(t.s)} → ${fmt(t.f)}</small></span><span class="pb"><span class="p" data-w="${pl}"></span><span class="a" data-w="${t.pct}"></span></span><span class="num" style="color:var(--mut)">${Math.round(pl)}%</span><span class="num" style="color:${t.pct+0.5<pl?'#b8661a':'var(--done)'}">${t.pct}%</span></button>`}).join('');
+const leaf=L.filter(t=>!t.sum);
+const cnt={done:leaf.filter(t=>t.pct===100).length,prog:leaf.filter(t=>t.pct>0&&t.pct<100).length,late:leaf.filter(t=>t.pct<100&&D(t.f)<SD).length};
+cnt.ns=leaf.length-cnt.done-cnt.prog-cnt.late;
+function donut(el,parts,center,sub){let a=-Math.PI/2,h='';const tot=parts.reduce((s,p)=>s+p[1],0);
+  parts.forEach(p=>{if(!p[1])return;const b=a+p[1]/tot*Math.PI*2-0.02;const r=80,x1=100+r*Math.cos(a),y1=100+r*Math.sin(a),x2=100+r*Math.cos(b),y2=100+r*Math.sin(b);
+  h+=`<path d="M${x1} ${y1}A${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${x2} ${y2}" stroke="${p[2]}" stroke-width="24" fill="none"><title>${p[0]}: ${p[1]}</title></path>`;a=b+0.02});
+  el.innerHTML=h+`<text x="100" y="100" text-anchor="middle" font-size="40" font-weight="900" fill="#143a30" font-family="Cairo">${center}</text><text x="100" y="124" text-anchor="middle" font-size="13" fill="#66736f" font-family="Cairo">${sub}</text>`}
+const dparts=[['Completed',cnt.done,'#2e8b5f'],['In progress',cnt.prog,'#1f7fb6'],['Overdue',cnt.late,'#d9822b'],['Not started',cnt.ns,'#cfd8d5']];
+donut(document.getElementById('dn'),dparts,leaf.length,'work items');
+document.getElementById('dnLg').innerHTML=dparts.map(p=>`<i style="background:${p[2]}"></i><span>${p[0]}</span><b>${p[1]}</b>`).join('');
+
+/* ---------- executive gantt ---------- */
+const G0=D('2026-09-01'),G1=D('2028-01-01'),GS=G1-G0;
+const xp=s=>Math.max(0,Math.min(100,(D(s)-G0)/GS*100));
+const axis=(el,a,b,step)=>{let h='';const A=D(a),B=D(b);for(let d=new Date(A);d<B;d.setMonth(d.getMonth()+step)){const p=(d-A)/(B-A)*100;h+=`<span style="left:${p+ (step===1?1.8:0)}%">${MO[d.getMonth()]}${d.getMonth()===0||p===0?" '"+String(d.getFullYear()).slice(2):''}</span>`}el.innerHTML=h};
+const EG=[[3,'Project kick-off & initiation'],[7,'P1 · Business analysis & mockups'],[24,'P1 · Design (HLD / LLD)'],[59,'P1 · Integrations implementation'],[111,'P1 · Functional dashboards'],[123,'P1 · Data migration'],[129,'P1 · SIT, security & UAT'],[142,'P1 · Training & go-live'],[151,'◆ Phase 1 go-live'],[152,'P1 enhanced release (after Dec)'],[221,'◆ Phase 1 enhanced go-live'],[239,'P2 · CAD, OCC & mobile app build'],[223,'P2 · Business analysis & design'],[251,'P2 · Testing & UAT'],[271,'◆ Phase 2 go-live'],[272,'Support phase (hypercare)'],[278,'◆ Project closure']];
+const eg=document.getElementById('eg');
+eg.innerHTML=`<div class="gh"><span>Workstream / phase</span><div class="mo" id="egAx"></div><span style="text-align:right">Finish</span></div><div style="position:relative">`+EG.map(([id,lab])=>{const t=byId[id];const ms=t.ms;const l=xp(t.s),w=Math.max(.6,xp(t.f)-l);
+ const bl=t.bs&&t.bf?`<span class="${ms?'dmb':'bl'}" style="left:${xp(ms?t.bf:t.bs)}%;${ms?'':'width:'+Math.max(.4,xp(t.bf)-xp(t.bs))+'%'}" title="Baseline ${fmt(t.bs)} → ${fmt(t.bf)}"></span>`:'';
+ const bar=ms?`<span class="dm" style="left:${xp(t.f)}%" title="${fmt(t.f)}"></span>`:`<span class="b" style="left:${l}%;width:${w}%" title="${fmt(t.s)} → ${fmt(t.f)} · ${t.pct}%"><i style="width:${t.pct}%"></i></span>`;
+ const sl=slip(t);
+ return `<button class="gr" data-task="${id}"><span class="nm ${ms?'ms':''}">${lab}</span><span class="tr">${bl}${bar}</span><span class="dt">${fmt(t.f)}${sl>0?' <b style="color:#b8661a">+'+sl+'d</b>':''}</span></button>`}).join('')+`<div class="today" style="left:calc(300px + (100% - 430px)*${xp('2026-12-10')/100})"><span>10 Dec</span></div></div>`;
+
+axis(document.getElementById('egAx'),'2026-09-01','2028-01-01',1);
+document.querySelectorAll('#egAx span').forEach((s,i)=>{if(i%2)s.style.opacity='.0'});
+document.getElementById('glSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#glSeg button').forEach(x=>x.classList.toggle('on',x===b));eg.querySelectorAll('.gr').forEach(r=>r.classList.toggle('hide-bl',b.dataset.bl==='0'))};
+const GT=[[23,'Mockups & requirements sign-off'],[151,'Phase 1 go-live'],[271,'Phase 2 go-live'],[278,'Final contract closure']];
+document.getElementById('gates').innerHTML=GT.map(([id,lab])=>{const t=byId[id];const sl=slip(t);return `<button class="card gate" data-task="${id}" style="text-align:left;font:inherit"><div class="l">${lab}</div><div class="v">${fmt(t.f).replace(/ (\d\d)$/,' 20$1')}</div><div class="s" style="color:${t.pct===100?'var(--done)':sl>0?'#b8661a':'var(--mut)'}">${t.pct===100?'Achieved':'Baseline '+fmt(t.bf)+(sl>0?' · +'+sl+' days':'')}</div></button>`}).join('');
+
+/* ---------- milestones ---------- */
+const MS=L.filter(t=>/^Milestone/.test(t.name));
+const M0=D('2026-10-01'),M1=D('2028-01-01');const mx=s=>(D(s)-M0)/(M1-M0)*100;
+axis(document.getElementById('msAxis'),'2026-10-01','2028-01-01',2);
+const phaseOf=t=>t.id<152?'P1':t.id<222?'P1+':t.id<272?'P2':'Close';
+document.getElementById('mrows').innerHTML=MS.map(t=>{const sl=slip(t);const a=mx(t.bf),b=mx(t.f);return `<button class="mr" data-m="${t.id}"><span class="nm"><small>${phaseOf(t)} · </small>${esc(t.name.replace('Milestone: ',''))}</span><span class="tr"><span class="ln" style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%"></span><span class="o" style="left:${a}%" title="Baseline ${fmt(t.bf)}"></span><span class="f ${t.pct===100?'ok':''}" style="left:${b}%" title="Forecast ${fmt(t.f)}"></span></span><span class="d ${sl<=0?'z':''}">${sl>0?'+'+sl+'d':'0d'}</span></button>`}).join('');
+function selM(id){const t=byId[id];const sl=slip(t);document.querySelectorAll('.mr').forEach(r=>r.classList.toggle('sel',+r.dataset.m===id));
+ document.getElementById('mdet').innerHTML=`<div class="kick">#${t.id} · ${t.pct===100?'Achieved':'Forecast'}</div><div class="big">${sl>0?'+'+sl:'0'}<small style="font-size:20px"> days</small></div><h4>${esc(t.name.replace('Milestone: ',''))}</h4><dl><dt>Baseline</dt><dd>${fmt(t.bf)}</dd><dt>Forecast (V16)</dt><dd>${fmt(t.f)}</dd><dt>Status</dt><dd>${stTag(t)}</dd><dt>Driven by</dt><dd>${t.pr?t.pr.split(', ').map(p=>{const n=parseInt(p);return byId[n]?`<button class="link" data-task="${n}">${esc(byId[n].name)}</button>`:''}).join(', '):'–'}</dd></dl>
+ <div class="note">The status report cover still lists Phase 2 go-live as 19 Aug 2027 and closure as 31 Oct 2027. Those are the <b>baseline</b> dates; schedule V16.0 forecasts ${fmt(byId[271].f)} and ${fmt(byId[278].f)}.</div>
+ <button class="link" data-task="${t.id}" style="margin-top:12px">Open schedule line →</button>`}
+document.getElementById('mrows').onclick=e=>{const b=e.target.closest('.mr');if(b)selM(+b.dataset.m)};
+selM(151);
+
+/* ---------- critical path ---------- */
+const C0=D('2026-11-20'),C1=D('2027-01-08');const cx=s=>Math.max(0,Math.min(100,(D(s)-C0)/(C1-C0)*100));
+{let h='';for(let d=new Date(C0);d<C1;d.setDate(d.getDate()+1)){const p=(d-C0)/(C1-C0)*100;const we=d.getDay()===5||d.getDay()===6;if(d.getDay()===0||d.getDate()===1||+d===+SD)h+=`<span style="left:${p}%" class="${we?'we':''}"><b>${d.getDate()}</b>${MO[d.getMonth()]}</span>`}document.getElementById('cpAxis').innerHTML=h}
+const CP=leaf.filter(t=>t.pct<100&&D(t.s)<=D('2027-01-07')).sort((a,b)=>D(a.s)-D(b.s)||a.id-b.id);
+const isLate=t=>D(t.f)<SD||(D(t.s)<SD&&t.pct===0);
+function drawCP(f){const rows=CP.filter(t=>f==='all'||(f==='crit'?t.cr:isLate(t)));
+ document.getElementById('cprows').innerHTML=rows.map(t=>{const l=cx(t.s),w=Math.max(.8,cx(t.f)-l);const cls=isLate(t)?'late':t.cr?'c':'';
+ return `<button class="cpr cpg" data-task="${t.id}"><span class="nm"><b>#${t.id}</b>${esc(t.name)}</span><span class="tr">${t.ms?`<span class="mk" style="left:${cx(t.f)}%"></span>`:`<span class="b ${cls}" style="left:${l}%;width:${w}%" title="${fmt(t.s)} → ${fmt(t.f)}"></span>`}</span><span class="st">${fmt(t.f)}</span></button>`}).join('')+`<div class="today" style="left:calc(330px + (100% - 404px)*${cx('2026-12-10')/100});height:${rows.length*26}px"></div>`}
+drawCP('all');
+document.getElementById('cpSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#cpSeg button').forEach(x=>x.classList.toggle('on',x===b));drawCP(b.dataset.f)};
+
+/* ---------- activities ---------- */
+const act=(n,h,p,ids,col)=>`<div class="card act" style="border-top-color:${col||'var(--g7)'}"><span class="n" style="color:${col||'var(--done)'}">Activity ${n}</span><h4>${h}</h4><p>${p}</p><div class="ft">${ids.length?ids.map(id=>{const t=byId[id];return `<div class="tk"><button class="link" data-task="${id}">Task #${id}</button><span class="mini"><i style="width:${t.pct}%"></i></span><b>${t.pct}%</b></div>`}).join(''):'<div class="tk"><span class="tag t-prog">Ongoing</span></div>'}</div></div>`;
+document.getElementById('lastw').innerHTML=[
+ act('01','Business screens design in progress','Worked closely with the RGA team to finalise the assets and maintenance screen designs.',[32]),
+ act('02','Review of basic deployment completed','Basic deployment was reviewed successfully; the first version of the cameras dashboard was deployed.',[58]),
+ act('03','Unified data model','The RGA data model is complete; work continues to finalise the data migration of assets.',[27,28]),
+ act('04','Integration KPIs','Integrated cameras, video streaming, weather, Vanguard and Sabil, and partially Raqaba.',[105,60,80])].join('');
+document.getElementById('nextw').innerHTML=[
+ act('01','Finalise UI/UX & LLD','Traffic, assets and cameras dashboards plus weather, detour and incident notification screens are done; assets and maintenance screens are being finalised.',[32],'var(--gold)'),
+ act('02','RGA data migration','With the unified data model complete, the team is working intensively to finish data migration.',[124,125],'var(--gold)'),
+ act('03','Systems integration','Some integrations run on intermediate APIs; RGA stakeholders need to be engaged to start the remaining system integrations.',[59],'var(--gold)'),
+ act('04','Finalise the invoicing plan','Review the invoicing plan with RGA stakeholders and Penta-ksa to map deliverables to the invoices in the new shared contract (SMEH).',[],'var(--gold)')].join('');
+
+/* ---------- integrations ---------- */
+const IG=[['01','VMS / CCTV / Analytics','Live camera and video streaming','done',80,44],['02','Weather / Meteorology feed','Weather conditions and national alerts','done',88,46],['03','TomTom traffic service','Corridor flow speeds and congestion indices','hold',64,39],['04','Google Maps Platform','Congestion and traffic-counter cross-check','hold',68,40],['05','Traffic counters (Drakewell)','Per-vehicle records, volumes, speeds, classes, headways and weigh-in-motion','done',60,41],['06','Hud Hud traffic service','Live traffic, congestion, road closures and route suggestions','hold',72,42],['07','Sabil weight stations & telemetry','Axle-load violations, station status, vehicle location, trips, speed and weight','done',104,50],['08','Baladi platform','Road logistics, urban planning and infrastructure safety','hold',76,43],['09','Digital signage (Vanguard)','Live data publishing to dynamic LED road signs','done',84,45],['10','Incident management (Raqaba)','Link to O&M system (IBM Maximo) for fast incident response','prog',92,47],['11','SMS / phone gateway','SMS channel live; phone gateway on hold until available','done',96,48],['12','SIEM / email gateway','Email-security telemetry joined with network, endpoint and identity data','prog',100,49]];
+const IGS={done:['Done','t-done','#2e8b5f'],prog:['In progress','t-prog','#1f7fb6'],hold:['On hold','t-hold','#d9822b']};
+const ic=k=>IG.filter(r=>r[3]===k).length;
+donut(document.getElementById('igd'),Object.keys(IGS).map(k=>[IGS[k][0],ic(k),IGS[k][2]]),ic('done')+'/12','integrations done');
+document.getElementById('igt').innerHTML=IG.map(r=>{const b=byId[r[4]],d=byId[r[5]];return `<tr data-s="${r[3]}"><td>${r[0]}</td><td><div class="sys">${r[1]}</div></td><td class="sc">${r[2]}</td><td class="sc"><button class="link" data-task="${r[4]}">Build #${r[4]}</button> ${b.pct}% · <button class="link" data-task="${r[5]}">Dependency #${r[5]}</button> ${d.pct===100?'<span class="vz">confirmed</span>':'<span class="vp">open since '+fmt(d.f)+'</span>'}</td><td><span class="tag ${IGS[r[3]][1]}">${IGS[r[3]][0]}</span></td></tr>`}).join('');
+const igf=document.getElementById('igf');
+igf.innerHTML=`<button class="on" data-s="all"><i style="background:var(--g7)"></i>All systems<b>12</b></button>`+Object.keys(IGS).map(k=>`<button data-s="${k}"><i style="background:${IGS[k][2]}"></i>${IGS[k][0]}<b>${ic(k)}</b></button>`).join('');
+igf.onclick=e=>{const b=e.target.closest('button');if(!b)return;igf.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#igt tr').forEach(r=>r.classList.toggle('dim',b.dataset.s!=='all'&&r.dataset.s!==b.dataset.s))};
+
+/* ---------- risks ---------- */
+const RK=[['ISS-01','Very tight schedule, especially for the first milestone due end of October / November 2026.','RGA / Penta','Freeze requirements, finalise mockups and initial setup by the first week of October 2026; prioritise dashboards on available integrations and extend others to match integration readiness.','Medium','In progress','TBD'],
+['ISS-02','Delay in systems integrations.','RGA team','Work closely with the RGA project team so they facilitate integration points from their side, and help the Penta technical team finalise them.','Medium','In progress','TBD'],
+['ISS-03','Delay finalising the data model, given analysis of many sources (sheets, documents, BRDs and mockups).','RGA / Penta','Hands-on sessions with the RGA team to extract the main themes and datasets and finalise the physical data model.','High','Closed','12 Nov 2026'],
+['ISS-04','Delay finalising the screen designs of the required dashboards.','RGA / Penta','Continuous meetings with the RGA team to close the design screens of the targeted dashboards.','Low','In progress','17 Dec 2026'],
+['ISS-05','Delay finalising the data migration.','RGA / Penta','Collect all required migration sources with the RGA team and finish the migration scripts.','High','In progress','17 Dec 2026']];
+const sevC={High:'#c8423b',Medium:'#d9822b',Low:'#4d7f71'};
+document.getElementById('rl').innerHTML=RK.map((r,i)=>`<div class="ri" id="ri${i}"><button data-r="${i}"><span class="id">${r[0]}<small>Issue</small></span><span class="ds">${r[1]}</span><span><span class="tag" style="background:${sevC[r[4]]}1f;color:${sevC[r[4]]}">${r[4]}</span></span><span><span class="tag ${r[5]==='Closed'?'t-done':'t-prog'}">${r[5]}</span></span><span style="font-size:13px;font-weight:700">${r[6]}</span></button><div class="mt"><b>Owner:</b> ${r[2]}<br><b>Mitigation:</b> ${r[3]}</div></div>`).join('');
+const mxg=document.getElementById('mxg');
+mxg.innerHTML='<div class="lb"></div><div class="lb">Open</div><div class="lb">Closed</div>'+['High','Medium','Low'].map(s=>`<div class="lb">${s}</div>`+['open','closed'].map(st=>`<div style="background:${sevC[s]}${st==='open'?'22':'0f'}">${RK.map((r,i)=>(r[4]===s&&(r[5]==='Closed')===(st==='closed'))?`<button data-r="${i}" style="background:${sevC[s]}">${r[0]}</button>`:'').join('')}</div>`).join('')).join('');
+document.getElementById('rkS').innerHTML=[['Open',RK.filter(r=>r[5]!=='Closed').length],['High',RK.filter(r=>r[4]==='High').length],['Closed',RK.filter(r=>r[5]==='Closed').length]].map(x=>`<div class="card" style="padding:8px"><b style="font-size:26px;color:var(--g8);display:block;line-height:1.1">${x[1]}</b><small style="color:var(--mut)">${x[0]}</small></div>`).join('');
+document.getElementById('stage').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.r;document.querySelectorAll('.ri').forEach((r,k)=>{if(k===i)r.classList.toggle('open');else r.classList.remove('open')})});
+
+/* ---------- explorer ---------- */
+const PH=L.filter(t=>t.lv===1);
+document.getElementById('ph').innerHTML+=PH.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+const phaseId=t=>{const i=L.indexOf(t);for(let j=i;j>=0;j--)if(L[j].lv<=1)return L[j].lv===1?L[j].id:0;return 0};
+L.forEach(t=>t.ph=phaseId(t));
+const X0=D('2026-09-01'),X1=D('2028-01-01');const ex=s=>(D(s)-X0)/(X1-X0)*100;
+const coll=new Set();let ef='all';
+const desc=t=>{const i=L.indexOf(t);const out=[];for(let j=i+1;j<L.length&&L[j].lv>t.lv;j++)out.push(L[j]);return out};
+function drawEx(){
+  const q=document.getElementById('q').value.trim().toLowerCase();const ph=+document.getElementById('ph').value||0;
+  const filt=t=>(!ph||t.ph===ph||t.id===ph)&&(!q||t.name.toLowerCase().includes(q)||String(t.id)===q)&&
+   (ef==='all'||(ef==='crit'&&t.cr)||(ef==='ms'&&t.ms)||(ef==='late'&&slip(t)>0&&!t.sum)||(ef==='open'&&t.pct<100&&!t.sum));
+  const plain=q||ef!=='all';
+  let hide=-1;const rows=[];
+  for(const t of L){
+    if(!plain){if(hide>=0&&t.lv>hide)continue;hide=-1;if(coll.has(t.id))hide=t.lv}
+    if(plain?filt(t):(!ph||t.ph===ph||t.id===ph))rows.push(t)}
+  document.getElementById('eb').innerHTML=rows.map(t=>{const sl=slip(t);const cls=t.pct===100?'d':t.cr?'c':t.pct>0?'p':'';
+    return `<tr class="${t.sum?'s':''}" data-task="${t.id}"><td>${t.id}</td><td style="padding-left:${8+t.lv*14}px">${t.sum&&!plain?`<button class="tw" data-tw="${t.id}" aria-label="Expand or collapse">${coll.has(t.id)?'▸':'▾'}</button>`:''}${t.ms?'◆ ':''}${esc(t.name)}</td><td>${t.dur}d</td><td>${fmt(t.s)}</td><td>${fmt(t.f)}</td><td>${fmt(t.bf)}</td><td class="${sl>0?'vp':'vz'}">${sl>0?'+'+sl+'d':sl<0?sl+'d':'0'}</td><td>${t.pct}%</td><td><div class="gb">${t.ms?`<u style="left:${ex(t.f)}%"></u>`:`<i class="${cls}" style="left:${ex(t.s)}%;width:${Math.max(.4,ex(t.f)-ex(t.s))}%"></i>`}<s style="left:${ex('2026-12-10')}%"></s></div></td></tr>`}).join('');
+  const vis=rows.filter(t=>!t.sum);
+  document.getElementById('exs').innerHTML=`<span><b>${rows.length}</b> lines</span><span><b>${vis.filter(t=>t.pct===100).length}</b> done</span><span><b>${vis.filter(t=>t.cr).length}</b> critical</span>`;
+}
+document.getElementById('eb').addEventListener('click',e=>{const b=e.target.closest('[data-tw]');if(!b)return;e.stopPropagation();const id=+b.dataset.tw;coll.has(id)?coll.delete(id):coll.add(id);drawEx()},true);
+document.getElementById('q').oninput=drawEx;document.getElementById('ph').onchange=drawEx;
+document.getElementById('exSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#exSeg button').forEach(x=>x.classList.toggle('on',x===b));ef=b.dataset.f;drawEx()};
+drawEx();
+
+/* ---------- start ---------- */
+const m=/^#slide-(\d+)$/.exec(location.hash);go(m?(+m[1]-1):0);
+}
+</script>
+</body>
+</html>
