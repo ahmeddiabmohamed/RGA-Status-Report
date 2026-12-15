@@ -45,6 +45,10 @@ header.top .proj span{font-size:13px;color:#cfe0da}
 .sign:active{transform:scale(.96)}
 .sign:disabled{opacity:.28;filter:grayscale(1);cursor:not-allowed;transform:none}
 .sign:disabled:hover rect:first-child{fill:#0a6b3b}
+.pdfb{display:flex;align-items:center;gap:6px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:var(--gold);color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 3px 8px #0006;transition:.2s}
+.pdfb:hover{background:var(--gold2);transform:translateY(-1px)}
+.pdfb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+body.pdf .pdfb{display:none}
 .ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <div id="wrap"><div id="stage">
@@ -52,8 +56,8 @@ header.top .proj span{font-size:13px;color:#cfe0da}
   <img src="assets/rga.png" alt="Roads General Authority">
   <div class="proj"><b>Smart Road Unified Command Center</b><span>RGA × Penta-ksa · Executive Status 10 Dec 2026</span></div>
   <div class="ctl">
-    <button class="ib" id="bPdf" title="Download as PDF" aria-label="Download presentation as PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></button>
     <span class="chip" id="chName">Start</span>
+    <a class="pdfb" id="bPdf" href="RGA-Executive-Status.pdf" download="RGA-Executive-Status.pdf" target="_blank" rel="noopener" title="Download the presentation as PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>PDF</a>
     <span class="cnt" id="cnt">01 <small>/ 15</small></span>
     <button class="ib" id="bFull" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button class="ib" id="bGrid" title="All slides (G)" aria-label="All slides"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
@@ -753,15 +757,16 @@ const PDF='RGA-Executive-Status.pdf';
 const toast=(m,ms)=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);if(ms)toast.h=setTimeout(()=>t.classList.remove('on'),ms)};
 const bPdf=document.getElementById('bPdf');
 let dlP=null;
-if(window.claude&&window.claude.use){dlP=window.claude.use('downloads').catch(()=>null);dlP.then(d=>{if(!d)bPdf.style.display='none'})}
-bPdf.onclick=async()=>{
-  try{
-    if(dlP){const d=await dlP;if(!d){toast('Download is not available in this view',3000);return}
-      toast('Preparing PDF…');const r=await fetch(PDF);if(!r.ok)throw 0;const blob=await r.blob();
-      try{await d.save({filename:PDF,data:blob});toast('PDF saved',2500)}catch(e){toast(e&&e.code==='declined'?'Download cancelled':'Could not save the PDF',3000)}}
-    else{const a=document.createElement('a');a.href=PDF;a.download=PDF;document.body.appendChild(a);a.click();a.remove();toast('Downloading PDF…',2500)}
-  }catch(e){toast('Could not load the PDF',3000)}
-};
+if(window.claude&&window.claude.use){try{dlP=window.claude.use('downloads').catch(()=>null)}catch(e){dlP=null}}
+bPdf.addEventListener('click',async e=>{
+  if(!dlP)return; /* normal site: the link downloads the file */
+  e.preventDefault();
+  const d=await dlP;
+  if(!d){toast('Opening the PDF…',2500);try{window.open(bPdf.href,'_blank')}catch(x){}return}
+  try{toast('Preparing PDF…');const r=await fetch(PDF);if(!r.ok)throw 0;const blob=await r.blob();
+    await d.save({filename:PDF,data:blob});toast('PDF saved',2500)}
+  catch(x){toast(x&&x.code==='declined'?'Download cancelled':'Could not save the PDF',3000)}
+});
 
 /* ---------- start ---------- */
 const m=/^#slide-(\d+)$/.exec(location.hash);go(m?(+m[1]-1):0);
