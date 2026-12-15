@@ -15,6 +15,11 @@ body{font:16px/1.5 Cairo,system-ui,sans-serif;color:var(--ink)}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0b201a;color:#fff;border:1px solid #d9bd3c;border-radius:999px;padding:8px 18px;font:600 14px Cairo,sans-serif;z-index:99;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+body.pdf #stage{transform:none!important;left:0!important;top:0!important;border-radius:0}
+body.pdf .ctl .ib,body.pdf .sign{display:none}
+body.pdf *{transition:none!important}
 </style>
 </head>
 <body>
@@ -38,7 +43,8 @@ header.top .proj span{font-size:13px;color:#cfe0da}
 .sign:hover{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 6px 10px #000a)}
 .sign:hover rect:first-child{fill:#0d8048}
 .sign:active{transform:scale(.96)}
-.sign:disabled{opacity:.35;cursor:default;transform:none}
+.sign:disabled{opacity:.28;filter:grayscale(1);cursor:not-allowed;transform:none}
+.sign:disabled:hover rect:first-child{fill:#0a6b3b}
 .ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <div id="wrap"><div id="stage">
@@ -46,6 +52,7 @@ header.top .proj span{font-size:13px;color:#cfe0da}
   <img src="assets/rga.png" alt="Roads General Authority">
   <div class="proj"><b>Smart Road Unified Command Center</b><span>RGA × Penta-ksa · Executive Status 10 Dec 2026</span></div>
   <div class="ctl">
+    <button class="ib" id="bPdf" title="Download as PDF" aria-label="Download presentation as PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></button>
     <span class="chip" id="chName">Start</span>
     <span class="cnt" id="cnt">01 <small>/ 15</small></span>
     <button class="ib" id="bFull" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -526,6 +533,7 @@ header.top .proj span{font-size:13px;color:#cfe0da}
 <div id="ovl"><div class="g" id="ovg"></div></div>
 </div></div>
 
+<div id="toast" role="status"></div>
 <script src="tasks.js"></script>
 <script>
 {
@@ -739,6 +747,21 @@ document.getElementById('eb').addEventListener('click',e=>{const b=e.target.clos
 document.getElementById('q').oninput=drawEx;document.getElementById('ph').onchange=drawEx;
 document.getElementById('exSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#exSeg button').forEach(x=>x.classList.toggle('on',x===b));ef=b.dataset.f;drawEx()};
 drawEx();
+
+/* ---------- pdf download ---------- */
+const PDF='RGA-Executive-Status.pdf';
+const toast=(m,ms)=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);if(ms)toast.h=setTimeout(()=>t.classList.remove('on'),ms)};
+const bPdf=document.getElementById('bPdf');
+let dlP=null;
+if(window.claude&&window.claude.use){dlP=window.claude.use('downloads').catch(()=>null);dlP.then(d=>{if(!d)bPdf.style.display='none'})}
+bPdf.onclick=async()=>{
+  try{
+    if(dlP){const d=await dlP;if(!d){toast('Download is not available in this view',3000);return}
+      toast('Preparing PDF…');const r=await fetch(PDF);if(!r.ok)throw 0;const blob=await r.blob();
+      try{await d.save({filename:PDF,data:blob});toast('PDF saved',2500)}catch(e){toast(e&&e.code==='declined'?'Download cancelled':'Could not save the PDF',3000)}}
+    else{const a=document.createElement('a');a.href=PDF;a.download=PDF;document.body.appendChild(a);a.click();a.remove();toast('Downloading PDF…',2500)}
+  }catch(e){toast('Could not load the PDF',3000)}
+};
 
 /* ---------- start ---------- */
 const m=/^#slide-(\d+)$/.exec(location.hash);go(m?(+m[1]-1):0);
