@@ -33,6 +33,12 @@ header.top .proj span{font-size:13px;color:#cfe0da}
 .ctl .cnt small{color:#9fb7af;font-weight:600;font-size:13px}
 .ib{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff10;color:#fff;display:grid;place-items:center;transition:.2s}
 .ib:hover{background:var(--gold);border-color:var(--gold)}
+.sign{width:62px;height:44px;padding:0;border:0;background:none;filter:drop-shadow(0 3px 6px #0007);transition:transform .2s,filter .2s}
+.sign svg{width:100%;height:100%;display:block}
+.sign:hover{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 6px 10px #000a)}
+.sign:hover rect:first-child{fill:#0d8048}
+.sign:active{transform:scale(.96)}
+.sign:disabled{opacity:.35;cursor:default;transform:none}
 .ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <div id="wrap"><div id="stage">
@@ -44,8 +50,8 @@ header.top .proj span{font-size:13px;color:#cfe0da}
     <span class="cnt" id="cnt">01 <small>/ 15</small></span>
     <button class="ib" id="bFull" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button class="ib" id="bGrid" title="All slides (G)" aria-label="All slides"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
-    <button class="ib" id="bPrev" title="Previous (←)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="ib" id="bNext" title="Next (→)" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="sign" id="bPrev" title="Previous (←)" aria-label="Previous slide"><svg viewBox="0 0 64 44"><rect x="1" y="1" width="62" height="42" rx="7" fill="#0a6b3b" stroke="#062f1d" stroke-width="1.5"/><rect x="4.5" y="4.5" width="55" height="35" rx="4.5" fill="none" stroke="#fff" stroke-width="2.4"/><path transform="matrix(-1 0 0 1 64 0)" d="M13 19h22v-7.5L51 22 35 32.5V25H13z" fill="#fff"/></svg></button>
+    <button class="sign" id="bNext" title="Next (→)" aria-label="Next slide"><svg viewBox="0 0 64 44"><rect x="1" y="1" width="62" height="42" rx="7" fill="#0a6b3b" stroke="#062f1d" stroke-width="1.5"/><rect x="4.5" y="4.5" width="55" height="35" rx="4.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M13 19h22v-7.5L51 22 35 32.5V25H13z" fill="#fff"/></svg></button>
   </div>
 </header>
 
@@ -555,6 +561,7 @@ function go(i){
   cur=i;closeDr();
   document.getElementById('cnt').innerHTML=String(i+1).padStart(2,'0')+' <small>/ '+S.length+'</small>';
   document.getElementById('chName').textContent=S[i].dataset.ch;
+  document.getElementById('bPrev').disabled=i===0;document.getElementById('bNext').disabled=i===S.length-1;
   const p=i/(S.length-1);const w=1460;
   document.getElementById('rp').style.width=(p*w)+'px';
   document.getElementById('car').style.left=(70+p*w)+'px';
